@@ -1,136 +1,205 @@
-# ✨ Animated ASCII Portrait
+# Animated ASCII Portrait
 
-Turn any photo into a **living portrait made of glowing ASCII characters**: it breathes,
-blinks, follows your cursor with its eyes, and its hair blows in the wind, strand by strand.
+Transform an ordinary photograph into a **dynamic portrait built entirely from glowing ASCII characters**. Watch your portrait come to life with natural breathing movements, blinking eyes, cursor-based eye tracking, and individual hair strands flowing with the wind.
 
-Plain HTML + CSS + JavaScript on a `<canvas>`. No libraries, no build step, no install, no
-server, and **your photo never leaves your computer**.
+Built using plain HTML, CSS, JavaScript, and the HTML `<canvas>` element. No external libraries, build tools, installations, or servers are required. Everything runs locally in your browser, keeping your original photo on your own device.
 
-Follow [@aiwithaarzoo](https://www.instagram.com/aiwithaarzoo/) on Instagram for more AI builds like this.
-
+Follow [confusewithsaurabh](https://www.instagram.com/confusewithsaurabh/) on Instagram for more creative projects and tech content.
 ---
 
-## 1. Try it in 30 seconds
+## 1. Get Started in 30 Seconds
 
-1. Download this repo (**Code → Download ZIP**, then unzip) or `git clone` it.
-2. Double-click **`index.html`** to open it in Chrome, Edge, Firefox or Safari.
-3. Click **Choose a photo** (or drop a photo onto the page).
-4. Press **`C`**, then click **the eye on the left of the screen**, **the eye on the right**, and
-   **the bottom of the chin**. Blinking and eye-tracking switch on.
+You can set up and run the project in just a few simple steps:
 
-That's the whole portrait, live in your browser. Read on to make it permanent and fine-tune it.
+1. Download the repository using **Code → Download ZIP**, extract it, or clone it using Git.
+2. Locate `index.html` and open it directly in Chrome, Edge, Firefox, or Safari.
+3. Select **Choose a photo** to upload an image, or simply drag and drop a photo onto the webpage.
+4. Press **`C`** to enter configuration mode. Click the left eye, right eye, and finally the bottom point of the chin.
 
-## 2. Make it permanent (so it opens straight to your portrait)
+Once these points are configured, blinking and eye-tracking functionality will become active.
 
-Browsers can't read the pixels of a local image file on their own, so a tiny script bakes
-your photo into a file the page can load. It needs [Node.js](https://nodejs.org) (no packages).
+That's it! Your animated ASCII portrait is now running directly inside your browser. Continue reading to learn how to save your portrait permanently and customize its appearance.
 
-1. Copy your photo into this folder, e.g. `my-photo.jpg`.
-2. In a terminal, in this folder, run:
+## 2. Embed Your Photo Permanently
+
+If you want the project to automatically display your own portrait whenever it opens, you can embed your photograph into a JavaScript file.
+
+Since browsers cannot directly access the pixel data of local image files without user interaction, the project includes a small Node.js script to convert your photograph into a JavaScript file.
+
+You only need [Node.js](https://nodejs.org/). No additional packages are necessary.
+
+**Follow these steps:**
+
+1. Place your photograph inside the project directory. For example, `my-photo.jpg`.
+2. Open the terminal in the project folder and execute:
+
    ```bash
    node tools/embed-photo.js my-photo.jpg
    ```
-   This creates **`my-portrait.js`** (your photo + settings).
-3. Open `index.html`, press **`C`** and click your eyes and chin. The page shows a block of
-   `eyes: … face: …` settings (it's also copied to your clipboard).
-4. Open `my-portrait.js` in any text editor and replace the `eyes` and `face` lines at the top
-   with that block. Save and reload the page.
 
-> 🔒 `my-portrait.js` and photo files are listed in `.gitignore`, so they are **never committed**.
-> Your photo stays private even if you push this repo to GitHub.
+3. The script will generate a file named **`my-portrait.js`**, containing your embedded photograph and portrait configuration.
+4. Open `index.html` and press **`C`** to configure the facial landmarks. Select both eyes and the bottom of your chin.
+5. The application will generate the corresponding `eyes` and `face` configuration values and copy them to your clipboard.
+6. Open `my-portrait.js` in a text editor and update the existing `eyes` and `face` settings using the newly generated values.
+7. Save the file and reload the webpage.
 
-## 3. Fine-tune it (optional)
+> 🔒 **Your photograph remains private:** The `.gitignore` file already excludes `my-portrait.js` and image files. This prevents your embedded photograph from accidentally being included in Git commits or uploaded to GitHub.
 
-All settings live at the top of `my-portrait.js` (or `portrait.js`). Positions are fractions of
-the photo: `x` 0 = left edge → 1 = right edge, `y` 0 = top → 1 = bottom.
-Press **`D`** to see every setting drawn as green shapes over your photo.
+## 3. Customize the Portrait
 
-| Setting | What it does | Example |
+You can adjust the portrait's behaviour and appearance by editing the configuration values near the beginning of `my-portrait.js` or `portrait.js`.
+
+Most coordinates are represented as normalized values (fractions of the original image dimensions):
+
+- `x`: Horizontal position, where `0` represents the left edge and `1` represents the right edge.
+- `y`: Vertical position, where `0` represents the top edge and `1` represents the bottom edge.
+
+Press **`D`** while the application is running to display the photograph along with the configuration shapes. This makes it easier to identify and correct coordinate positions.
+
+| Setting | Purpose | Example |
 |---|---|---|
-| `eyes` | Eye centres and sizes, for blinking and gaze | set by pressing `C` |
-| `face` | Face oval; dark areas outside it are treated as hair | set by pressing `C` |
-| `wind` | Direction the hair blows: `x: 1` right, `x: -1` left, `y: -0.2` slightly up | `{ x: 1, y: -0.2 }` |
-| `body` | Dark clothing areas, so they breathe instead of blowing like hair | `[[[0.05,0.88],[0.2,0.87],[0.25,1],[0.05,1]]]` |
-| `hand` | Outline of a visible hand (polygon) | `[[0.23,0.55],[0.28,0.45],…]` |
-| `fingers` | Each finger as a line from knuckle to fingertip | `[[[0.23,0.55],[0.26,0.49],[0.29,0.46]], …]` |
+| `eyes` | Defines the eye positions and dimensions used for blinking and cursor-based gaze movement. | Configured using `C` |
+| `face` | Specifies the facial boundary. Dark regions outside this area are interpreted as hair. | Configured using `C` |
+| `wind` | Controls the direction in which the hair strands move. `x: 1` pushes right, `x: -1` pushes left, and `y: -0.2` adds a slight upward direction. | `{ x: 1, y: -0.2 }` |
+| `body` | Identifies dark clothing regions so they respond to breathing instead of hair movement. | `[[[0.05,0.88],[0.2,0.87],[0.25,1],[0.05,1]]]` |
+| `hand` | Defines the polygon outlining a visible hand in the photograph. | `[[0.23,0.55],[0.28,0.45],…]` |
+| `fingers` | Represents individual fingers using lines connecting knuckles to fingertips. | `[[[0.23,0.55],[0.26,0.49],[0.29,0.46]], …]` |
 
-To find coordinates for `body`, `hand` and `fingers`: open your photo in any image viewer that
-shows the cursor position, and divide by the photo's width/height. Or guess, press `D`, adjust.
-Leave them as `[]` if you don't need them.
+For `body`, `hand`, and `fingers`, you can determine coordinates using an image viewer that displays cursor positions. Divide the horizontal cursor position by the image width and the vertical cursor position by its height.
 
-In `animated-ascii.js` you can also change:
+Alternatively, adjust the values manually and press `D` to inspect the result. If your photograph does not require these configurations, simply leave their values as empty arrays (`[]`).
 
-| Constant | Default | Effect |
+### Modify the ASCII Rendering
+
+Additional visual properties can be changed directly inside `animated-ascii.js`.
+
+| Constant | Default Value | Description |
 |---|---|---|
-| `CHAR_SIZE` | `9.5` | Character height in px. Lower = more detail, higher = chunkier |
-| `RAMP` | `" .:-~=+*?!7%8@0"` | Characters from lightest to densest |
-| `REVEAL_SECONDS` | `3.4` | Length of the opening reveal |
+| `CHAR_SIZE` | `9.5` | Determines the height of each ASCII character in pixels. Smaller values produce finer details, while larger values create a more pixelated appearance. |
+| `RAMP` | `" .:-~=+*?!7%8@0"` | Defines the character sequence used to represent different brightness levels, from lighter to denser characters. |
+| `REVEAL_SECONDS` | `3.4` | Sets the duration of the initial character-reveal animation in seconds. |
 
-## Tips for the best result
+## Tips for Choosing a Good Photograph
 
-- **Background:** a plain white/light backdrop or a cut-out PNG with transparency works best.
-  The background is removed automatically, and loose flyaway hairs over it are kept as faint strokes.
-- **Lighting:** an evenly lit face with a clear contrast against the hair.
-- **Framing:** head and shoulders, face roughly in the upper middle. Landscape or portrait both work.
-- **Size:** around 700–1200 px wide is plenty; bigger photos just make `my-portrait.js` larger.
+The quality of the final animation depends significantly on the input photograph.
 
-## Controls
+- **Background:** Images with a clean, white or light-coloured background generally produce better results. Transparent PNG images are also supported. Background removal is handled automatically, while isolated flyaway hairs are preserved as subtle strokes.
+- **Lighting:** Choose a photograph with balanced lighting and a clearly distinguishable contrast between the face, hair, and background.
+- **Composition:** Head-and-shoulder photographs work particularly well. Ideally, position the face around the upper-middle portion of the image.
+- **Resolution:** An image approximately 700–1200 pixels wide is usually sufficient. Larger photographs can increase the size of the generated `my-portrait.js` file.
 
-| Do this | What happens |
+## Keyboard Shortcuts and Interactions
+
+The project includes several controls that let you interact with and customize the animated portrait.
+
+| Action | Function |
 |---|---|
-| Move the mouse | Gentle ripples and a soft spotlight follow the cursor; the eyes follow you |
-| Click / tap | A ripple spreads through the portrait |
-| `C` | Set-up: click eyes and chin |
-| `D` | Show the photo and all settings as green shapes |
-| `T` | Switch between dark (colour on black) and paper (colour ink on white) |
-| `S` | Save the current frame as a PNG |
-| `R` | Replay the reveal |
-| Drop a photo | Load a different photo instantly |
+| Move the mouse | Creates subtle visual ripples and a moving spotlight. The portrait's eyes also track the cursor. |
+| Click or tap | Generates a ripple effect across the ASCII portrait. |
+| `C` | Opens configuration mode for selecting the eyes and chin. |
+| `D` | Displays the original photograph and configuration boundaries using green shapes. |
+| `T` | Changes the display between dark mode (coloured characters on black) and paper mode (coloured characters on white). |
+| `S` | Exports the currently displayed animation frame as a PNG image. |
+| `R` | Restarts the opening reveal animation. |
+| Drag and drop a photo | Loads a different photograph into the portrait immediately. |
 
-## What's alive
+## What Makes the Portrait Interactive?
 
-- **Cinematic, borderless scene**: fills the window, fades in from black, starts close on the
-  eyes and pulls back; the portrait's edges feather into a drifting ASCII backdrop with a beam
-  of light, vignette, film grain and a soft glow
-- **Decoding reveal**: characters scramble, then settle, from the face outwards
-- **Breathing**: the lower body rises, widens slightly and sways
-- **Hair in the wind**: only some strands catch the wind (plus loose flyaways), pushed in the
-  `wind` direction and settling back, like real hair
-- **Flyaway hairs**: thin strands over the background drawn as faint `- / | \ ~` strokes
-- **Blinking** and **eyes that follow** your cursor
-- **Fingers**: each finger gets a bright core, a dark gap from its neighbour and a glint
-- **Shimmer**, dust, cursor ripples and click ripples; respects "reduce motion"
+The project combines several rendering techniques and animation effects to create the illusion of a living photograph.
 
-## Share your portrait
+- **Full-screen cinematic presentation:** A borderless interface that gradually appears from a black screen. The animation initially focuses on the eyes before smoothly zooming out. The portrait blends into a moving ASCII background with lighting effects, vignettes, film grain, and soft glowing details.
+- **Progressive character decoding:** ASCII characters initially appear scrambled and gradually resolve into the original photograph, spreading outward from the facial region.
+- **Natural breathing animation:** The lower body area moves upward, expands slightly, and gently sways to simulate breathing.
+- **Wind-driven hair animation:** Selected hair strands respond individually to wind forces, moving in the configured direction before gradually returning to their original positions.
+- **Flyaway hair simulation:** Fine strokes using characters such as `-`, `/`, `|`, `\`, and `~` represent loose strands extending into the background.
+- **Eye movement and blinking:** Facial landmarks are used to animate blinking and adjust pupil positions according to cursor movement.
+- **Finger rendering:** Individual fingers receive bright central details, dark separation gaps, and subtle highlights for a more realistic appearance.
+- **Additional visual effects:** Includes shimmering characters, floating dust particles, cursor-based ripples, click interactions, and support for reduced-motion accessibility preferences.
 
-- **Privately:** zip the folder (including `my-portrait.js`) and send it. The receiver just
-  double-clicks `index.html`.
-- **As a public web page (GitHub Pages):** only if you're happy for your photo to be public,
-  delete the `my-portrait.js` line from `.gitignore`, commit it, push to GitHub, then go to
-  *Settings → Pages* and deploy from the main branch.
+## Share Your Animated Portrait
 
-## Files
+There are two ways to distribute your finished project.
 
-| File | What it is |
+**Option 1: Share privately**
+
+If you want to share your personalized portrait with someone without publishing your photograph online:
+
+1. Include `my-portrait.js` and the required project files in a ZIP archive.
+2. Send the archive to the intended recipient.
+3. They can extract the folder and open `index.html` directly in their browser.
+
+**Option 2: Publish using GitHub Pages**
+
+You can also host the project as a publicly accessible webpage using GitHub Pages.
+
+However, your embedded photograph will become accessible to anyone who can access the published project.
+
+To publish it:
+
+1. Open `.gitignore` and remove the entry that excludes `my-portrait.js`.
+2. Commit and push the required files to your GitHub repository.
+3. Navigate to **Settings → Pages** in your GitHub repository.
+4. Configure deployment from the `main` branch.
+
+Your animated portrait will then be available through your GitHub Pages website.
+
+> **Privacy reminder:** Only publish `my-portrait.js` if you are comfortable making the embedded photograph publicly accessible.
+
+## Project Structure
+
+The repository contains the following important files:
+
+| File | Description |
 |---|---|
-| `index.html` | The page |
-| `style.css` | Layout, welcome screen and messages |
-| `animated-ascii.js` | Everything else: photo → characters, animation, interaction (commented) |
-| `portrait.js` | Default settings, no photo (safe to commit) |
-| `my-portrait.js` | *Created by you*: your photo + settings (git-ignored) |
-| `tools/embed-photo.js` | Bakes a photo into `my-portrait.js` |
+| `index.html` | Main HTML document responsible for loading the application. |
+| `style.css` | Contains the page styling, introductory screen, layout, and interface messages. |
+| `animated-ascii.js` | Core implementation containing image processing, ASCII conversion, animation logic, and user interactions. |
+| `portrait.js` | Default portrait configuration without an embedded photograph. Safe to include in the repository. |
+| `my-portrait.js` | Automatically generated file containing your photograph and personalized configuration. Excluded from Git by default. |
+| `tools/embed-photo.js` | Node.js utility that converts a photograph into an embeddable JavaScript file. |
 
-## How it works
+## Understanding the Working Mechanism
 
-1. The photo is drawn onto a tiny hidden canvas, one pixel per character.
-2. Each pixel's brightness (with a local-contrast boost) picks a bold character from
-   ` .:-~=+*?!7%8@0`: hair becomes light strokes, skin becomes solid `8 @ 0`. Each character
-   takes the photo's own colour, and a blurred copy on top makes it glow.
-3. The background (transparent, or white connected to the photo's edge) is removed, and the
-   characters near the edge fade out over ~60px so there's no visible border.
-4. Every frame, each character gets small offsets for breathing, hair, cursor and ripples; eye
-   characters are swapped to move the pupils and close the lids.
+The animated portrait is created through a combination of image processing, brightness analysis, character mapping, and continuous canvas rendering.
 
-## License
+### 1. Converting the Photograph into Pixel Data
 
-[MIT](LICENSE): free to use, change and share.
+The uploaded photograph is first rendered onto a small, hidden canvas. The image is reduced to a resolution where approximately one pixel corresponds to one ASCII character.
+
+This significantly reduces the amount of image data that needs to be processed during rendering.
+
+### 2. Mapping Brightness to ASCII Characters
+
+The application examines the brightness of individual pixels and applies a local-contrast adjustment.
+
+Based on the calculated brightness, it selects a character from the following sequence:
+
+```text
+ .:-~=+*?!7%8@0
+```
+
+Lighter regions are represented using less dense characters, whereas darker regions use denser characters. Each character also inherits the corresponding colour information from the original photograph.
+
+A blurred version of the rendered characters is layered over the main output to produce the glowing appearance.
+
+### 3. Removing the Background and Blending Edges
+
+Transparent regions and connected white background areas are removed from the image.
+
+The application also gradually reduces the opacity of characters near the portrait's boundaries over an approximate distance of 60 pixels. This creates a smooth transition between the portrait and the surrounding ASCII background instead of producing a sharp rectangular edge.
+
+### 4. Animating the Portrait in Real Time
+
+The canvas is continuously updated, with individual characters receiving small positional adjustments based on different animation parameters.
+
+These adjustments simulate breathing, wind-driven hair movement, cursor interactions, and expanding ripple effects.
+
+Eye-related characters are handled separately, allowing the pupils to change position and the eyelids to close during blinking animations.
+
+By combining these techniques, a static photograph becomes an interactive ASCII portrait that continuously responds to its environment.
+
+---
+
+**Built with:** HTML · CSS · JavaScript · HTML Canvas · Node.js
+
+**No frameworks. No external libraries. No build process. Just creative coding.**
